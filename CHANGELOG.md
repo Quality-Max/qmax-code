@@ -4,15 +4,16 @@ All notable changes to qmax-code. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.42.0] - 2026-12-09
+
 ### Changed
 - Claude: added Sonnet 5.5 (`claude-sonnet-5-5`) and Fable 5.2
-  (`claude-fable-5-2`, $8/$40, 1M context). The `fable` shorthand now resolves
-  to Fable 5.2, and the `sonnet` and `haiku` shorthands to Sonnet 5.5 and
-  Haiku 5.5, `auto` routes between
-  them, and `/orch` leads with Opus 5.5, Sonnet 5.5, and Haiku 5.5. Earlier
-  Claude models stay selectable by full ID. Cost estimates use Opus 5.5's
-  $4/$20 and Sonnet 5.5's $2/$10 rates, and the status bar uses their 1M
-  context windows.
+  (`claude-fable-5-2`, $8/$40, 1M context). The `fable`, `sonnet`, and `haiku`
+  shorthands now resolve to Fable 5.2, Sonnet 5.5, and Haiku 5.5, and `auto`
+  routes between Sonnet 5.5 and Haiku 5.5. `/orch` leads with Opus 5.5,
+  Sonnet 5.5, Haiku 5.5, and Fable 5.2. Earlier Claude models stay selectable
+  by full ID. Cost estimates use Opus 5.5's $4/$20 and Sonnet 5.5's $2/$10
+  rates, and the status bar uses 1M context windows for these models.
 - Codex: the model list now matches the current Codex catalog at GPT-6 and
   later (`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6.1-sol`,
   `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`), with `gpt-6.2-sol` as the default.
