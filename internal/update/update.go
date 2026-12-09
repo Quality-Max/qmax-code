@@ -25,7 +25,10 @@ import (
 func bytesReader(b []byte) io.Reader { return bytes.NewReader(b) }
 
 const (
-	releasesRepo   = "Quality-Max/qmax-code-releases"
+	// releasesRepo is where update checks look for the latest release. Releases
+	// are published in the source repository; v1.42.0 and earlier checked the
+	// legacy Quality-Max/qmax-code-releases mirror instead.
+	releasesRepo   = "Quality-Max/qmax-code"
 	checkInterval  = 24 * time.Hour
 	downloadLimit  = 128 << 20 // 128 MiB cap for the asset download
 	requestTimeout = 10 * time.Second
