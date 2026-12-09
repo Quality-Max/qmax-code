@@ -370,7 +370,7 @@ func TestCloudTracker_StopThenRestart_ExcludesMessagesTypedWhileSyncWasDisabled(
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/api/agent-sessions":
 			created++
-			_, _ = w.Write([]byte(fmt.Sprintf(`{"session_id":"cloud-%d"}`, created)))
+			_, _ = fmt.Fprintf(w, `{"session_id":"cloud-%d"}`, created)
 		case r.Method == http.MethodPatch:
 			_, _ = w.Write([]byte(`{}`))
 		case r.Method == http.MethodPost:
