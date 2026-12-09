@@ -4,7 +4,7 @@
 
 set -e
 
-REPO="Quality-Max/qmax-code-releases"
+REPO="Quality-Max/qmax-code"
 BINARY="qmax-code"
 
 echo "QualityMax Code Agent Installer"

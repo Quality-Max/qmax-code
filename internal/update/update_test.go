@@ -66,7 +66,7 @@ func TestMaybeCheckRespectsCacheAndSkip(t *testing.T) {
 	t.Setenv("USERPROFILE", home) // windows UserHomeDir
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/repos/Quality-Max/qmax-code-releases/releases/latest" {
+		if r.URL.Path != "/repos/Quality-Max/qmax-code/releases/latest" {
 			http.NotFound(w, r)
 			return
 		}
@@ -80,7 +80,7 @@ func TestMaybeCheckRespectsCacheAndSkip(t *testing.T) {
 	}))
 	defer srv.Close()
 	orig := latestRelease
-	latestRelease = srv.URL + "/repos/Quality-Max/qmax-code-releases/releases/latest"
+	latestRelease = srv.URL + "/repos/Quality-Max/qmax-code/releases/latest"
 	defer func() { latestRelease = orig }()
 
 	if rel := MaybeCheck("1.23.0"); rel == nil || rel.Version != "9.9.9" {
@@ -228,5 +228,12 @@ func TestApplySwapsBinary(t *testing.T) {
 	}
 	if _, err := os.Stat(exe + ".new"); !os.IsNotExist(err) {
 		t.Fatal("temp .new file left behind")
+	}
+}
+
+func TestLatestReleaseUsesSourceRepository(t *testing.T) {
+	const want = "https://api.github.com/repos/Quality-Max/qmax-code/releases/latest"
+	if latestRelease != want {
+		t.Fatalf("latestRelease = %q, want %q", latestRelease, want)
 	}
 }
