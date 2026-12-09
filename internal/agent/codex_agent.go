@@ -222,6 +222,8 @@ func codexTurnHint(err error) string {
 		return "Codex login missing or expired - run: codex login"
 	case errors.Is(err, codexrunner.ErrModelUnavailable):
 		return "Selected Codex model unavailable - pick another model from the model picker"
+	case errors.Is(err, codexrunner.ErrUntrustedDirectory):
+		return "Codex only runs inside a git repository or a folder you trust in Codex - start qmax-code from your project directory, or run: git init"
 	default:
 		return ""
 	}

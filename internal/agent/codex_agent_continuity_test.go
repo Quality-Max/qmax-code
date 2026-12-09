@@ -137,3 +137,21 @@ func TestNewCodexAgentUpgradesRetiredModel(t *testing.T) {
 		t.Fatalf("supported model changed to %q", b.modelID)
 	}
 }
+
+// Codex refuses to start outside a git repository or trusted folder: it
+// prints to stderr and exits before emitting any events.
+func TestCodexUntrustedDirectoryFailureClassifiesAndHints(t *testing.T) {
+	codexBin := writeFakeCLI(t, "codex-untrusted", `#!/bin/sh
+cat >/dev/null
+echo 'Not inside a trusted directory and --skip-git-repo-check was not specified.' >&2
+exit 1
+`)
+	a := NewCodexAgent(codexBin, "gpt-6.1-terra", "high", false, "", &api.SessionContext{})
+	_, err := a.Run("probe", nil)
+	if !errors.Is(err, codexrunner.ErrUntrustedDirectory) {
+		t.Fatalf("Run() error = %v, want %v", err, codexrunner.ErrUntrustedDirectory)
+	}
+	if hint := codexTurnHint(err); !strings.Contains(hint, "git repository") || !strings.Contains(hint, "git init") {
+		t.Fatalf("codexTurnHint() = %q, want git repository guidance", hint)
+	}
+}

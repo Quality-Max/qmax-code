@@ -209,7 +209,7 @@ func TestRunnerSanitizesProcessFailures(t *testing.T) {
 		assertPromptAbsent(t, prompt, executor.command(t, 0).args, err)
 	})
 
-	for _, classified := range []error{ErrModelUnavailable, ErrAuthentication} {
+	for _, classified := range []error{ErrModelUnavailable, ErrAuthentication, ErrUntrustedDirectory} {
 		t.Run(classified.Error(), func(t *testing.T) {
 			executor := &scriptedExecutor{
 				streams:    []string{eventStream(t, map[string]any{"type": "thread.started", "thread_id": firstThreadID})},
@@ -243,6 +243,7 @@ func TestClassifyCodexDiagnostic(t *testing.T) {
 	}{
 		{"model", "ERROR: model_not_found", ErrModelUnavailable},
 		{"auth", "Unauthorized: please log in", ErrAuthentication},
+		{"untrusted directory", "Not inside a trusted directory and --skip-git-repo-check was not specified.", ErrUntrustedDirectory},
 		{"unknown", "subprocess exited", nil},
 	}
 	for _, test := range tests {
