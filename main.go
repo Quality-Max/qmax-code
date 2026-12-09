@@ -22,7 +22,7 @@ import (
 )
 
 // Version is set at build time via -ldflags "-X main.Version=x.y.z"
-var Version = "1.42.1"
+var Version = "1.42.2"
 
 const Name = "qmax-code"
 
