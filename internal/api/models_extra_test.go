@@ -11,9 +11,9 @@ import (
 func TestResolveClaudeModelShorthandsAndPassthrough(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{"OPUS", ModelOpus55}, // case-insensitive shorthand
-		{"Haiku", ModelHaiku},
-		{"sonnet", ModelSonnet5},
-		{"fable", ModelFable51},
+		{"Haiku", ModelHaiku55},
+		{"sonnet", ModelSonnet55},
+		{"fable", ModelFable52},
 		{"auto", "auto"},                       // routing sentinel is preserved
 		{"claude-opus-4-6", "claude-opus-4-6"}, // full IDs pass through lowercased
 		{"Claude-Opus-5-5", "claude-opus-5-5"},

@@ -310,11 +310,14 @@ troubleshooting.
 | OpenCode | `/opencode` or `/orch` | Per-provider key in OS keychain | CLI subprocess for opt-in Z.AI, Groq, and OpenRouter providers. |
 | Ollama | `/ollama` or `/orch` | Configured Ollama endpoint | Self-hosted inference; configure the URL and model first. |
 
-Haiku 5.5 is an explicit option in the Anthropic API and Claude Code pickers,
-or with `/model claude-haiku-5-5`. The `haiku` shorthand and automatic chat
-routing continue to use Haiku 4.5 until the upgrade is verified. Direct Haiku
-5.5 requests disable thinking to reserve the response budget for text and
-tools. Cost estimates preserve each request's prompt-size tier and reported
+The `opus`, `sonnet`, and `haiku` shorthands resolve to Opus 5.5, Sonnet 5.5,
+and Haiku 5.5, `fable` resolves to Fable 5.2, and `auto` routes between Sonnet 5.5 and Haiku 5.5. Earlier
+Claude models stay selectable by full ID. Direct Haiku 5.5 requests disable
+thinking to reserve the response budget for text and tools.
+
+The Codex backend offers GPT-6 and later only, with `gpt-6.2-sol` as the
+default. A saved or resumed GPT-5.x Codex model is upgraded to its GPT-6
+replacement automatically. Cost estimates preserve each request's prompt-size tier and reported
 cache tokens; historical sessions without recorded costs remain estimates.
 
 QualityMax authentication is independent of model-provider authentication. You

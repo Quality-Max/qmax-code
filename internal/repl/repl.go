@@ -1987,7 +1987,7 @@ func applyAPIModelSelection(ag *agent.Agent, model string) {
 	ag.Cfg.AutoRoute = model == "auto"
 	ag.Cfg.Model, ag.Cfg.ChatModel = model, model
 	if ag.Cfg.AutoRoute {
-		ag.Cfg.Model, ag.Cfg.ChatModel = api.ModelSonnet, api.ModelHaiku
+		ag.Cfg.Model, ag.Cfg.ChatModel = api.ModelSonnet55, api.ModelHaiku55
 	}
 	ag.AppConfig.DefaultModel = model
 }

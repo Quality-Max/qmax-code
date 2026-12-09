@@ -112,10 +112,16 @@ func (u *TokenUsage) estimatedCostAt(model string, now time.Time) float64 {
 	}
 	var inputRate, outputRate float64
 	switch {
+	case model == ModelFable52:
+		inputRate, outputRate = 8.0, 40.0
 	case strings.Contains(model, "fable"):
 		inputRate, outputRate = 10.0, 50.0
+	case model == ModelOpus55:
+		inputRate, outputRate = 4.0, 20.0
 	case strings.Contains(model, "opus"):
 		inputRate, outputRate = 5.0, 25.0
+	case model == ModelSonnet55:
+		inputRate, outputRate = 2.0, 10.0
 	case model == ModelHaiku55:
 		inputRate, outputRate = 0.10, 0.50
 		if u.TotalInputTokens() > 100_000 {

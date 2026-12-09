@@ -7,12 +7,15 @@ import (
 	"testing"
 )
 
-func TestHaiku55ExplicitSelectionPreservesDefaults(t *testing.T) {
+func TestHaiku55IsTheHaikuShorthandAndHaiku45StaysSelectable(t *testing.T) {
 	if !IsValidClaudeModelName(ModelHaiku55) || ResolveClaudeModel(ModelHaiku55) != ModelHaiku55 {
 		t.Fatal("Haiku 5.5 must be selectable by its full ID")
 	}
-	if ResolveClaudeModel("haiku") != "claude-haiku-4-5-20251001" || ModelHaiku != "claude-haiku-4-5-20251001" {
-		t.Fatal("the Haiku shorthand must stay on the verified default")
+	if ResolveClaudeModel("haiku") != ModelHaiku55 {
+		t.Fatal("the Haiku shorthand must resolve to Haiku 5.5")
+	}
+	if ModelHaiku != "claude-haiku-4-5-20251001" || !IsValidClaudeModelName(ModelHaiku) {
+		t.Fatal("Haiku 4.5 must stay selectable by its full ID")
 	}
 	if !strings.Contains(ValidClaudeModelsHelp(), ModelHaiku55) {
 		t.Fatal("model help is missing Haiku 5.5")

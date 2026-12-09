@@ -526,8 +526,8 @@ func main() {
 	autoRoute := effectiveModel == "auto"
 	var baseModel, chatModel string
 	if autoRoute {
-		baseModel = api.ModelSonnet
-		chatModel = api.ModelHaiku
+		baseModel = api.ModelSonnet55
+		chatModel = api.ModelHaiku55
 	} else {
 		baseModel = resolveModel(effectiveModel)
 		chatModel = baseModel

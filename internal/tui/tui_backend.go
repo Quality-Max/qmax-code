@@ -139,26 +139,29 @@ type pickerEntry struct {
 }
 
 var ccModels = []pickerEntry{
-	{backend: "cc", modelID: api.ModelFable51, label: "Fable 5.1", subLabel: "1M ctx · long agents", isNew: true, shortcut: '1'},
+	{backend: "cc", modelID: api.ModelOpus55, label: "Opus 5.5", subLabel: "1M ctx", isNew: true, isFav: true, shortcut: '1'},
+	{backend: "cc", modelID: api.ModelSonnet55, label: "Sonnet 5.5", subLabel: "1M ctx", isNew: true, shortcut: '2'},
+	{backend: "cc", modelID: api.ModelHaiku55, label: "Haiku 5.5", subLabel: "1M ctx", isNew: true, shortcut: '3'},
+	{backend: "cc", modelID: api.ModelFable52, label: "Fable 5.2", subLabel: "1M ctx · long agents", isNew: true, shortcut: '4'},
+	{backend: "cc", modelID: api.ModelFable51, label: "Fable 5.1", subLabel: "1M ctx · long agents"},
 	{backend: "cc", modelID: api.ModelFable, label: "Fable 5", subLabel: "1M ctx · long agents"},
-	{backend: "cc", modelID: api.ModelSonnet5, label: "Sonnet 5", subLabel: "1M ctx", isNew: true, shortcut: '2'},
-	{backend: "cc", modelID: api.ModelOpus55, label: "Opus 5.5", isNew: true, isFav: true, shortcut: '3'},
-	{backend: "cc", modelID: api.ModelOpus1M, label: "Opus 4.8", subLabel: "1M ctx", shortcut: '4'},
-	{backend: "cc", modelID: api.ModelOpus, label: "Opus 4.8", shortcut: '5'},
+	{backend: "cc", modelID: api.ModelSonnet5, label: "Sonnet 5", subLabel: "1M ctx"},
+	{backend: "cc", modelID: api.ModelOpus1M, label: "Opus 4.8", subLabel: "1M ctx", shortcut: '5'},
+	{backend: "cc", modelID: api.ModelOpus, label: "Opus 4.8"},
 	{backend: "cc", modelID: api.ModelOpus47, label: "Opus 4.7", subLabel: "1M ctx"},
 	{backend: "cc", modelID: api.ModelSonnet, label: "Sonnet 4.6"},
 	{backend: "cc", modelID: api.ModelHaiku, label: "Haiku 4.5"},
-	{backend: "cc", modelID: api.ModelHaiku55, label: "Haiku 5.5", isNew: true},
 }
 
 var codexModels = []pickerEntry{
 	{backend: "codex", modelID: "", label: "Codex default", subLabel: "uses Codex config", external: true, isFav: true, shortcut: '6'},
-	{backend: "codex", modelID: "gpt-6-astra", label: "GPT 6 Astra", external: true, isNew: true},
-	{backend: "codex", modelID: "gpt-6-sol", label: "GPT 6 Sol", external: true, isNew: true},
-	{backend: "codex", modelID: "gpt-6-luna", label: "GPT 6 Luna", external: true, isNew: true},
-	{backend: "codex", modelID: "gpt-5.6-sol", label: "GPT 5.6 Sol", external: true},
-	{backend: "codex", modelID: "gpt-5.6-terra", label: "GPT 5.6 Terra", external: true},
-	{backend: "codex", modelID: "gpt-5.5", label: "GPT 5.5", external: true},
+	{backend: "codex", modelID: "gpt-6.2-sol", label: "GPT 6.2 Sol", subLabel: "go-to coding", external: true, isNew: true},
+	{backend: "codex", modelID: "gpt-6.2-astra", label: "GPT 6.2 Astra", subLabel: "most capable", external: true, isNew: true},
+	{backend: "codex", modelID: "gpt-6.1-terra", label: "GPT 6.1 Terra", subLabel: "vision · computer use", external: true, isNew: true},
+	{backend: "codex", modelID: "gpt-6.1-sol", label: "GPT 6.1 Sol", external: true},
+	{backend: "codex", modelID: "gpt-6-astra", label: "GPT 6 Astra", external: true},
+	{backend: "codex", modelID: "gpt-6-sol", label: "GPT 6 Sol", external: true},
+	{backend: "codex", modelID: "gpt-6-luna", label: "GPT 6 Luna", subLabel: "fast", external: true},
 }
 
 var agyModels = []pickerEntry{
@@ -171,13 +174,15 @@ var agyModels = []pickerEntry{
 }
 
 var apiModels = []pickerEntry{
-	{backend: "", modelID: api.ModelFable51, label: "Fable 5.1", subLabel: "1M ctx", isNew: true},
-	{backend: "", modelID: "auto", label: "auto", subLabel: "haiku→sonnet routing", isFav: true},
-	{backend: "", modelID: api.ModelSonnet, label: "Sonnet 4.6"},
-	{backend: "", modelID: api.ModelOpus55, label: "Opus 5.5", isNew: true},
+	{backend: "", modelID: "auto", label: "auto", subLabel: "haiku 5.5→sonnet 5.5 routing", isFav: true},
+	{backend: "", modelID: api.ModelOpus55, label: "Opus 5.5", subLabel: "1M ctx", isNew: true},
+	{backend: "", modelID: api.ModelSonnet55, label: "Sonnet 5.5", subLabel: "1M ctx", isNew: true},
+	{backend: "", modelID: api.ModelHaiku55, label: "Haiku 5.5", subLabel: "1M ctx", isNew: true},
+	{backend: "", modelID: api.ModelFable52, label: "Fable 5.2", subLabel: "1M ctx", isNew: true},
+	{backend: "", modelID: api.ModelFable51, label: "Fable 5.1", subLabel: "1M ctx"},
 	{backend: "", modelID: api.ModelOpus, label: "Opus 4.8"},
+	{backend: "", modelID: api.ModelSonnet, label: "Sonnet 4.6"},
 	{backend: "", modelID: api.ModelHaiku, label: "Haiku 4.5"},
-	{backend: "", modelID: api.ModelHaiku55, label: "Haiku 5.5", isNew: true},
 }
 
 // cerebrasModels are run through Cerebras's OpenAI-compatible API (native
