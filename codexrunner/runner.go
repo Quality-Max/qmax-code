@@ -41,6 +41,9 @@ var (
 	// ErrAuthentication means Codex reported that its local login is missing,
 	// expired, or unauthorized.
 	ErrAuthentication = errors.New("codex runner: authentication required")
+	// ErrUntrustedDirectory means Codex refused to run because the working
+	// directory is neither a git repository nor a folder trusted in Codex.
+	ErrUntrustedDirectory = errors.New("codex runner: working directory not trusted by Codex")
 	// ErrEventSink means a structural event consumer rejected an event.
 	ErrEventSink = errors.New("codex runner: event sink failed")
 	// ErrCheckpointSink means a checkpoint consumer rejected a checkpoint.
@@ -350,6 +353,9 @@ func (r *Runner) Run(ctx Cancellation, turn Turn) (Result, error) {
 		if errors.Is(waitErr, ErrAuthentication) {
 			return result, ErrAuthentication
 		}
+		if errors.Is(waitErr, ErrUntrustedDirectory) {
+			return result, ErrUntrustedDirectory
+		}
 		return result, ErrProcess
 	}
 	if result.ThreadID == "" {
@@ -616,6 +622,9 @@ func classifyCodexDiagnostic(raw string) error {
 		if strings.Contains(message, marker) {
 			return ErrAuthentication
 		}
+	}
+	if strings.Contains(message, "not inside a trusted directory") {
+		return ErrUntrustedDirectory
 	}
 	return nil
 }

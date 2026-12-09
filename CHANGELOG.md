@@ -4,6 +4,10 @@ All notable changes to qmax-code. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Fixed
+- Codex turns started outside a git repository or a folder trusted in Codex
+  now say so, with how to fix it, instead of the generic "process failed".
+
 ## [1.42.1] - 2026-12-09
 
 ### Changed
