@@ -1,6 +1,6 @@
 # Zapier MCP through Codex
 
-This branch adds an opt-in, read-only Zapier connection for the Codex backend.
+qmax-code includes an opt-in, read-only Zapier connection for the Codex backend.
 It uses the installed Codex CLI for OAuth, credential storage, and MCP transport.
 It does not require a QualityMax account. Other qmax-code backends have not been
 qualified for this connection.
@@ -95,44 +95,23 @@ use `codex mcp logout zapier` in the same home to remove stored OAuth.
 This removes local credentials, rather than proving provider-side revocation
 or token-expiry handling. The shared-keyring limitation above still applies.
 
-## Qualification and remaining epic work
+## Qualification status
 
-QUA-2406 covers connection, coexistence, scoped tools, and one agent-mediated
-source read. Local tests cover preservation, invalid/custom configuration,
-credential-policy refusal, concurrent disconnect, discovery protocol failures,
-missing authentication/tools, cancellation, and refusal of approval requests.
-Mock discovery is distinct from live qualification. Provider-side OAuth
-revocation and subsequent reconnect were verified on 2026-11-16. After the
-user-authorized revocation, Codex 0.144.5 retained the `oAuth` status but
-returned no Zapier tools; qmax exited nonzero. Its diagnostic includes a
-reconnect instruction because a cached auth label does not establish current
-access. After native OAuth login, status exited zero and discovered exactly
-the two allowed tools alongside qmax and 9lives. No app action ran during this
-cycle. Natural token expiry and automatic refresh were not exercised.
+Qualified with Codex CLI 0.144.5:
 
-Local live discovery on 2026-11-16 used qmax `dev-qua-2406`, Codex 0.144.5,
-and checksum-verified 9lives 0.6.0 in a separate configuration home. The actual catalog
-contained four standalone qmax MCP tools and seven 9lives tools. Zapier reported
-`notLoggedIn` with no tools, and status exited nonzero with an authentication
-instruction. After the user completed OAuth, native discovery reported `oAuth`
-and exactly the two permitted Zapier tools alongside qmax and 9lives. A native
-`qmax-code --local --backend codex` agent turn then executed Google Sheets
-`get_data_range` for one selected `Sheet1!A4:K4` range and returned one row.
-No business-app write or new test run was performed. The returned row's
-completed/passed result is historical demo data. Its source identifiers were
-verified directly against the tool result; the agent's final summary omitted
-fields and confused an upstream GitHub revision with a sheet revision, which
-remains unknown. Deterministic provenance is still QUA-2408 work.
+- Connecting, checking status, and disconnecting alongside other MCP servers,
+  with existing configuration and credential-storage choices preserved.
+- Exactly the two read-only Zapier tools are exposed.
+- An agent turn reading one selected spreadsheet range.
+- Missing or revoked authorization: `qmax-code zapier status` exits nonzero,
+  reports no Zapier tools, and tells you to reconnect, even when Codex still
+  shows a cached OAuth label.
 
-`9l doctor` reported missing Playwright workspace
-dependencies at the Go repository root; no test-run readiness is claimed there.
+Not yet covered:
 
-QUA-2407 qualifies 9lives independently. QUA-2408 adds source provenance and
-meaningful before/after test evidence. QUA-2409 adds an exact, durable approval
-broker for result writes, including duplicate and ambiguous-outcome handling.
-QUA-2410 captures final delivery evidence. None of these follow from discovery
-alone. This branch contains no result-write command or production write broker.
-
-The earlier private v1.40.2 demo used separate local scripts and a manually
-approved broker. Its completed Sheets append must not be retried, and it is
-not evidence that the released terminal agent includes this native integration.
+- Natural token expiry and automatic refresh.
+- Backends other than Codex.
+- Deterministic source provenance. Check source identifiers in the tool
+  result itself; an agent's summary of them can be incomplete or wrong.
+- Writing results back to business apps. qmax-code has no result-write
+  command and no write-approval broker.
