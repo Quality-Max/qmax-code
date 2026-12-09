@@ -4,6 +4,8 @@ All notable changes to qmax-code. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.42.1] - 2026-12-09
+
 ### Changed
 - Releases are now published only in `Quality-Max/qmax-code`. Update checks
   and `install.sh` download from it instead of the separate
