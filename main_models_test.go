@@ -25,7 +25,7 @@ func TestResolveSessionModel(t *testing.T) {
 		{name: "explicit retired Codex", backend: "codex", requested: "gpt-5.6-sol", invalid: true},
 		{name: "Sonnet shorthand", requested: "sonnet", wantModel: api.ModelSonnet55, wantClaude: "saved-claude"},
 		{name: "Haiku shorthand", requested: "haiku", wantModel: api.ModelHaiku55, wantClaude: "saved-claude"},
-		{name: "Fable harness", backend: "cc", requested: "fable", wantModel: api.ModelFable51, wantClaude: api.ModelFable51},
+		{name: "Fable harness", backend: "cc", requested: "fable", wantModel: api.ModelFable52, wantClaude: api.ModelFable52},
 		{name: "Fable API", requested: api.ModelFable51, wantModel: api.ModelFable51, wantClaude: "saved-claude"},
 		{name: "Claude default", backend: "cc", requested: "auto", wantModel: "auto"},
 		{name: "Agy default", backend: "agy", wantModel: "auto", wantClaude: "saved-claude"},

@@ -88,8 +88,8 @@ updating Go modules does not update those CLI executables.
 
 Under Claude Code and the Anthropic API, `/orch` leads with **Opus 5.5**,
 **Sonnet 5.5**, and **Haiku 5.5** (shortcuts 1–3 for Claude Code). The
-`opus`, `sonnet`, and `haiku` shorthands resolve to them, and `fable` resolves
-to Fable 5.1. Earlier Claude models remain selectable by full ID.
+`opus`, `sonnet`, and `haiku` shorthands resolve to them. **Fable 5.2**
+(shortcut 4) is the `fable` shorthand. Earlier Claude models remain selectable by full ID.
 
 Under Codex, `/orch` offers GPT-6 and later only: `gpt-6.2-sol` (default),
 `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`,

@@ -4,6 +4,7 @@ package api
 const (
 	AnthropicMessagesURL = "https://api.anthropic.com/v1/messages"
 	AnthropicVersion     = "2023-06-01"
+	ModelFable52         = "claude-fable-5-2" // latest Fable; the "fable" shorthand resolves here
 	ModelFable51         = "claude-fable-5-1"
 	ModelFable           = "claude-fable-5"
 	ModelHaiku           = "claude-haiku-4-5-20251001"

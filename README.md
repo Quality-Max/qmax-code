@@ -311,7 +311,7 @@ troubleshooting.
 | Ollama | `/ollama` or `/orch` | Configured Ollama endpoint | Self-hosted inference; configure the URL and model first. |
 
 The `opus`, `sonnet`, and `haiku` shorthands resolve to Opus 5.5, Sonnet 5.5,
-and Haiku 5.5, and `auto` routes between Sonnet 5.5 and Haiku 5.5. Earlier
+and Haiku 5.5, `fable` resolves to Fable 5.2, and `auto` routes between Sonnet 5.5 and Haiku 5.5. Earlier
 Claude models stay selectable by full ID. Direct Haiku 5.5 requests disable
 thinking to reserve the response budget for text and tools.
 

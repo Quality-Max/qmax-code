@@ -13,7 +13,7 @@ func TestResolveClaudeModelShorthandsAndPassthrough(t *testing.T) {
 		{"OPUS", ModelOpus55}, // case-insensitive shorthand
 		{"Haiku", ModelHaiku55},
 		{"sonnet", ModelSonnet55},
-		{"fable", ModelFable51},
+		{"fable", ModelFable52},
 		{"auto", "auto"},                       // routing sentinel is preserved
 		{"claude-opus-4-6", "claude-opus-4-6"}, // full IDs pass through lowercased
 		{"Claude-Opus-5-5", "claude-opus-5-5"},

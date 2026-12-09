@@ -33,13 +33,13 @@ func TestContextWindow(t *testing.T) {
 }
 
 func TestResolveClaudeModelFableShorthand(t *testing.T) {
-	if got := ResolveClaudeModel("FABLE"); got != ModelFable51 {
-		t.Fatalf("fable alias = %q, want %q", got, ModelFable51)
+	if got := ResolveClaudeModel("FABLE"); got != ModelFable52 {
+		t.Fatalf("fable alias = %q, want %q", got, ModelFable52)
 	}
 }
 
 func TestContextWindowForCurrentClaudeModels(t *testing.T) {
-	for _, model := range []string{ModelOpus55, ModelSonnet55, ModelHaiku55} {
+	for _, model := range []string{ModelFable52, ModelOpus55, ModelSonnet55, ModelHaiku55} {
 		if got := ContextWindow(model); got != 1_000_000 {
 			t.Errorf("ContextWindow(%q) = %d, want 1M", model, got)
 		}
