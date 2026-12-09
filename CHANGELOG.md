@@ -4,6 +4,22 @@ All notable changes to qmax-code. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.41.0] - 2026-12-09
+
+### Added
+- `qmax-code zapier connect|status|disconnect`: an opt-in, read-only Zapier
+  MCP connection for the Codex backend. It uses the Codex CLI for OAuth with
+  keyring-only credential storage, exposes only Zapier's inspect and read-action
+  tools, honors `CODEX_HOME`, and refuses conflicting custom configuration.
+  Other backends are not yet qualified. See `docs/ZAPIER_MCP.md`.
+
+### Fixed
+- Cloud session sync now respects consent changes within a run. Opting out with
+  `/cloudsync`, `/set cloud_sync`, or `/settings` drops the active cloud session
+  without finalizing or uploading it, turns taken while opted out are never
+  uploaded, and opting back in starts a new session that syncs only later
+  messages. A failed consent prompt now leaves the setting unchanged.
+
 ## [1.40.2] - 2026-11-16
 
 ### Fixed
