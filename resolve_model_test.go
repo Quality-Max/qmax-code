@@ -8,8 +8,8 @@ import (
 
 func TestResolveModelUsesCentralModelConstants(t *testing.T) {
 	cases := map[string]string{
-		"haiku":  api.ModelHaiku,
-		"sonnet": api.ModelSonnet5,
+		"haiku":  api.ModelHaiku55,
+		"sonnet": api.ModelSonnet55,
 		"opus":   api.ModelOpus55,
 		"custom": "custom",
 	}

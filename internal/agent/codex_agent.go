@@ -71,6 +71,7 @@ func NewCodexAgent(bin, modelID, effort string, outputVerbose bool, narrateToolC
 	if effort == "" {
 		effort = "high"
 	}
+	modelID, _ = codexrunner.ReplaceRetiredModel(modelID)
 	return &CodexAgent{
 		codexBin:         bin,
 		modelID:          modelID,

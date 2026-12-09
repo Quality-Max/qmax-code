@@ -15,7 +15,7 @@ func TestAPIModelSelectionUpdatesRoutingAndStartupPreference(t *testing.T) {
 		t.Fatal("Fable picker selection did not reach both API routes and saved preference")
 	}
 	applyAPIModelSelection(ag, "auto")
-	if !ag.Cfg.AutoRoute || ag.Cfg.Model != api.ModelSonnet || ag.Cfg.ChatModel != api.ModelHaiku || ag.AppConfig.DefaultModel != "auto" {
+	if !ag.Cfg.AutoRoute || ag.Cfg.Model != api.ModelSonnet55 || ag.Cfg.ChatModel != api.ModelHaiku55 || ag.AppConfig.DefaultModel != "auto" {
 		t.Fatal("auto picker selection did not restore smart routing")
 	}
 }

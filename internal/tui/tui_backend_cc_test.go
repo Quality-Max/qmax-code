@@ -112,9 +112,6 @@ func TestPickerIncludesFable51AndOpus55ForDirectAPI(t *testing.T) {
 	if fable.label != "Fable 5.1" {
 		t.Errorf("Fable label = %q, want Fable 5.1", fable.label)
 	}
-	if !fable.isNew {
-		t.Error("Fable 5.1 should carry the NEW badge")
-	}
 
 	opus55, ok := seen[api.ModelOpus55]
 	if !ok {
@@ -133,5 +130,21 @@ func TestPickerDirectAPICursorOnOpus55(t *testing.T) {
 	cur := m.allEntries[m.cursor]
 	if cur.backend != "" || cur.modelID != api.ModelOpus55 {
 		t.Errorf("cursor on %s/%s, want direct-api/%s", cur.backend, cur.modelID, api.ModelOpus55)
+	}
+}
+
+func TestClaudeCodePickerLeadsWithCurrentModels(t *testing.T) {
+	want := []struct {
+		id       string
+		shortcut byte
+	}{{api.ModelOpus55, '1'}, {api.ModelSonnet55, '2'}, {api.ModelHaiku55, '3'}}
+	for i, w := range want {
+		e := ccModels[i]
+		if e.modelID != w.id || e.shortcut != w.shortcut || !e.isNew {
+			t.Errorf("ccModels[%d] = (%q, %q, new=%v), want (%q, %q, new)", i, e.modelID, e.shortcut, e.isNew, w.id, w.shortcut)
+		}
+	}
+	if !ccModels[0].isFav {
+		t.Error("Opus 5.5 should be the Claude Code favourite")
 	}
 }

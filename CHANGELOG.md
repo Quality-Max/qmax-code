@@ -4,6 +4,23 @@ All notable changes to qmax-code. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Changed
+- Claude: added Sonnet 5.5 (`claude-sonnet-5-5`). The `sonnet` and `haiku`
+  shorthands now resolve to Sonnet 5.5 and Haiku 5.5, `auto` routes between
+  them, and `/orch` leads with Opus 5.5, Sonnet 5.5, and Haiku 5.5. Earlier
+  Claude models stay selectable by full ID. Cost estimates use Opus 5.5's
+  $4/$20 and Sonnet 5.5's $2/$10 rates, and the status bar uses their 1M
+  context windows.
+- Codex: the model list now matches the current Codex catalog at GPT-6 and
+  later (`gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6.1-sol`,
+  `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`), with `gpt-6.2-sol` as the default.
+
+### Removed
+- Codex: retired the GPT-5.x models (`gpt-5.6-sol`, `gpt-5.6-terra`,
+  `gpt-5.5`). A saved preference or resumed session that names a GPT-5.x model
+  is upgraded to its GPT-6 replacement; passing one with `--model` fails and
+  names the replacement.
+
 ## [1.41.0] - 2026-12-09
 
 ### Added

@@ -7,7 +7,8 @@ const (
 	ModelFable51         = "claude-fable-5-1"
 	ModelFable           = "claude-fable-5"
 	ModelHaiku           = "claude-haiku-4-5-20251001"
-	ModelHaiku55         = "claude-haiku-5-5"
+	ModelHaiku55         = "claude-haiku-5-5"  // latest Haiku; the "haiku" shorthand resolves here
+	ModelSonnet55        = "claude-sonnet-5-5" // latest Sonnet; the "sonnet" shorthand resolves here
 	ModelSonnet5         = "claude-sonnet-5"
 	ModelSonnet          = "claude-sonnet-4-6"
 	ModelOpus55          = "claude-opus-5-5"  // latest Opus; the "opus" shorthand resolves here

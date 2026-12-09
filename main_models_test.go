@@ -1,8 +1,10 @@
 package main
 
 import (
+	"strings"
 	"testing"
 
+	"github.com/Quality-Max/qmax-code/codexrunner"
 	"github.com/Quality-Max/qmax-code/internal/api"
 )
 
@@ -18,6 +20,11 @@ func TestResolveSessionModel(t *testing.T) {
 		{name: "Codex typo", backend: "codex", requested: "gpt-6-astro", invalid: true},
 		{name: "invalid saved Codex", backend: "codex", savedCodex: "gpt-unknown", invalid: true},
 		{name: "wrong provider", backend: "api", requested: "gpt-6-astra", invalid: true},
+		{name: "saved retired Codex upgrades", backend: "codex", savedCodex: "gpt-5.6-terra", wantModel: "auto", wantCodex: codexrunner.DefaultModel, wantClaude: "saved-claude"},
+		{name: "saved retired Codex upgrades on other backend", savedCodex: "gpt-5.5", wantModel: "auto", wantCodex: codexrunner.DefaultModel, wantClaude: "saved-claude"},
+		{name: "explicit retired Codex", backend: "codex", requested: "gpt-5.6-sol", invalid: true},
+		{name: "Sonnet shorthand", requested: "sonnet", wantModel: api.ModelSonnet55, wantClaude: "saved-claude"},
+		{name: "Haiku shorthand", requested: "haiku", wantModel: api.ModelHaiku55, wantClaude: "saved-claude"},
 		{name: "Fable harness", backend: "cc", requested: "fable", wantModel: api.ModelFable51, wantClaude: api.ModelFable51},
 		{name: "Fable API", requested: api.ModelFable51, wantModel: api.ModelFable51, wantClaude: "saved-claude"},
 		{name: "Claude default", backend: "cc", requested: "auto", wantModel: "auto"},
@@ -35,5 +42,13 @@ func TestResolveSessionModel(t *testing.T) {
 				t.Fatalf("models = (%q, %q, %q), want (%q, %q, %q)", got, cfg.CodexModel, cfg.ModelOverride, tc.wantModel, tc.wantCodex, tc.wantClaude)
 			}
 		})
+	}
+}
+
+func TestResolveSessionModelNamesReplacementForRetiredCodexModel(t *testing.T) {
+	cfg := &api.Config{Backend: "codex"}
+	_, err := resolveSessionModel(cfg, "gpt-5.6-terra")
+	if err == nil || !strings.Contains(err.Error(), codexrunner.DefaultModel) {
+		t.Fatalf("error = %v, want it to name replacement %q", err, codexrunner.DefaultModel)
 	}
 }

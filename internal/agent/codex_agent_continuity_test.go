@@ -127,3 +127,13 @@ printf '%%s\n' "{\"type\":\"turn.failed\",\"error\":{\"message\":\"%s\"}}"
 		})
 	}
 }
+
+func TestNewCodexAgentUpgradesRetiredModel(t *testing.T) {
+	a := NewCodexAgent("codex", "gpt-5.6-sol", "", false, "", &api.SessionContext{})
+	if a.modelID != codexrunner.DefaultModel {
+		t.Fatalf("modelID = %q, want %q", a.modelID, codexrunner.DefaultModel)
+	}
+	if b := NewCodexAgent("codex", "gpt-6-luna", "", false, "", &api.SessionContext{}); b.modelID != "gpt-6-luna" {
+		t.Fatalf("supported model changed to %q", b.modelID)
+	}
+}

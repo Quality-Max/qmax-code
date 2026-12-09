@@ -81,6 +81,8 @@ func (continuity *Continuity) Restore(checkpoint Checkpoint) error {
 		return ErrInvalidThreadID
 	}
 	if checkpoint.Model != "" {
+		// A session saved on a retired model resumes on its replacement.
+		checkpoint.Model, _ = ReplaceRetiredModel(checkpoint.Model)
 		if err := ValidateModel(checkpoint.Model); err != nil {
 			return err
 		}

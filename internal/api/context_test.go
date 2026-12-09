@@ -24,7 +24,9 @@ func TestEstimatedCost(t *testing.T) {
 	}{
 		{"claude-fable-5", introSonnet5, 10.0 + 50.0},
 		{"claude-fable-5-1", introSonnet5, 10.0 + 50.0},
-		{"claude-opus-5-5", introSonnet5, 5.0 + 25.0},
+		{"claude-opus-5-5", introSonnet5, 4.0 + 20.0},
+		{"claude-sonnet-5-5", introSonnet5, 2.0 + 10.0},
+		{"claude-sonnet-5-5", standardSonnet5, 2.0 + 10.0}, // never on Sonnet 5's schedule
 		{"claude-opus-4-8", introSonnet5, 5.0 + 25.0},
 		{"claude-opus-4-8[1m]", introSonnet5, 5.0 + 25.0}, // 1M variant bills at standard rate
 		{"claude-opus-4-7", introSonnet5, 5.0 + 25.0},

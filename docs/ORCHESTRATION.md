@@ -84,16 +84,22 @@ login. The current subprocess integration keeps qmax-code a single Go binary,
 with Claude Code and Codex installed and updated separately. `go mod tidy` or
 updating Go modules does not update those CLI executables.
 
-## GPT 6 Astra and Claude Fable 5.1
+## Current Claude and Codex models
 
-Select **GPT 6 Astra** under Codex, or **Fable 5.1** under Claude Code or
-Anthropic API in `/orch`. The exact IDs are `gpt-6-astra` and
-`claude-fable-5-1`; `fable` is a shorthand for Fable 5.1. Existing defaults
-and the explicit Fable 5 model remain available.
+Under Claude Code and the Anthropic API, `/orch` leads with **Opus 5.5**,
+**Sonnet 5.5**, and **Haiku 5.5** (shortcuts 1–3 for Claude Code). The
+`opus`, `sonnet`, and `haiku` shorthands resolve to them, and `fable` resolves
+to Fable 5.1. Earlier Claude models remain selectable by full ID.
+
+Under Codex, `/orch` offers GPT-6 and later only: `gpt-6.2-sol` (default),
+`gpt-6.2-astra`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`,
+and `gpt-6-luna`. GPT-5.x models are retired. A saved preference or resumed
+session that names one is upgraded to its GPT-6 replacement; passing one with
+`--model` fails with the replacement's name.
 
 ```bash
-qmax-code --local --backend codex --model gpt-6-astra
-qmax-code --local --backend cc --model fable
+qmax-code --local --backend codex --model gpt-6.2-sol
+qmax-code --local --backend cc --model sonnet
 # Direct API billing:
 qmax-code --local --backend api --model claude-fable-5-1
 ```

@@ -2742,8 +2742,10 @@ func callVisionAnalysis(sctx *api.SessionContext, imageURL, prompt string) strin
 
 	// Direct Claude Vision call
 	reqBody := map[string]interface{}{
-		"model":      api.ModelHaiku,
+		"model":      api.ModelHaiku55,
 		"max_tokens": 2000,
+		// Keep the small budget for the visible analysis, as the main loop does.
+		"thinking": api.DefaultThinking(api.ModelHaiku55),
 		"messages": []map[string]interface{}{
 			{
 				"role": "user",
@@ -2765,7 +2767,7 @@ func callVisionAnalysis(sctx *api.SessionContext, imageURL, prompt string) strin
 	}
 
 	data, _ := json.Marshal(reqBody)
-	req, err := httpx.NewRequest(httpx.WithModel(context.Background(), api.ModelHaiku), "POST", api.AnthropicMessagesURL, bytes.NewReader(data))
+	req, err := httpx.NewRequest(httpx.WithModel(context.Background(), api.ModelHaiku55), "POST", api.AnthropicMessagesURL, bytes.NewReader(data))
 	if err != nil {
 		return jsonError("Failed to create vision request: " + err.Error())
 	}
