@@ -4,6 +4,12 @@ All notable changes to qmax-code. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Changed
+- Releases are no longer copied to the legacy `Quality-Max/qmax-code-releases`
+  repository, which is now archived. Its existing releases stay downloadable;
+  v1.42.0 and earlier need a manual update to v1.42.1 or later to keep
+  receiving update notices.
+
 ## [1.42.2] - 2026-12-09
 
 ### Fixed
