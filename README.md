@@ -35,7 +35,7 @@ diff, ship. Bring your own inference (Anthropic, Cerebras, or Ollama) or host
 the coding agent you already use (Claude Code, Codex, Antigravity, or
 OpenCode) and switch between them with `/orch`.
 
-QualityMax is an opt-in extension, not a prerequisite. Connect it when you
+[QualityMax Cloud](https://docs.qualitymax.io/qualitymax-cloud/) is optional. Connect it when you
 want hosted browser test runs, crawls, project and test-case management, or
 repository review. Its tools reach whichever agent you run through the
 embedded MCP server, and `/disconnect` takes them away again.
